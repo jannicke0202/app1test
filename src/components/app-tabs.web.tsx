@@ -8,7 +8,7 @@ import {
 } from 'expo-router/ui';
 import { Pressable, StyleSheet, useColorScheme, View } from 'react-native';
 
-import { ThemedText } from './themed-text';
+import { ThemedText } from './ThemedText';
 import { ThemedView } from './themed-view';
 
 import { Colors, MaxContentWidth, Spacing } from '@/constants/theme';

@@ -4,7 +4,8 @@ import { Fonts, ThemeColor } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 export type ThemedTextProps = TextProps & {
-  type?: 'default' | 'title' | 'small' | 'smallBold' | 'subtitle' | 'link' | 'linkPrimary' | 'code';
+  type?:
+  'default' | 'title' | 'small' | 'smallBold' | 'subtitle' | 'link' | 'linkPrimary' | 'code' | 'heading' | 'cardTitle' | 'caption' | 'error';
   themeColor?: ThemeColor;
 };
 
@@ -23,6 +24,10 @@ export function ThemedText({ style, type = 'default', themeColor, ...rest }: The
         type === 'link' && styles.link,
         type === 'linkPrimary' && styles.linkPrimary,
         type === 'code' && styles.code,
+        type === 'heading' && styles.heading,
+        type === 'cardTitle' && styles.cardTitle,
+        type === 'caption' && styles.caption,
+        type === 'error' && styles.error,
         style,
       ]}
       {...rest}
@@ -69,5 +74,26 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.mono,
     fontWeight: Platform.select({ android: 700 }) ?? 500,
     fontSize: 12,
+  },
+  heading: {
+    fontSize: 24,
+    fontWeight: 700,
+    lineHeight: 32,
+  },
+  cardTitle: {
+    fontSize: 18,
+    fontWeight: 600,
+    lineHeight: 26,
+  },
+  caption: {
+    fontSize: 12,
+    lineHeight: 16,
+    fontWeight: 500,
+  },
+  error: {
+    fontSize: 14,
+    lineHeight: 20,
+    fontWeight: 500,
+    color: '#ef4444',
   },
 });

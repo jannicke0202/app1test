@@ -1,11 +1,92 @@
-import { useLocalSearchParams } from "expo-router";
-import { Text, View } from "react-native";
+import { startChallenge } from "@/api/progressApi";
+import ErrorMessage from "@/components/ErrorMessage";
+import LoadingView from "@/components/LoadingView";
+import StatusBadge from "@/components/StatusBadge";
+import { ThemedText } from "@/components/ThemedText";
+import { useAuth } from "@/context/Authcontext";
+import { useChallengeDetails } from "@/hooks/useChallengeDetails";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { useState } from "react";
+import { ActivityIndicator, Pressable, ScrollView, Text, View } from "react-native";
 
 export default function ChallengeDetails() {
     const { id } = useLocalSearchParams<{ id: string }>();
+    const router = useRouter();
+    const { user } = useAuth();
+    const { challenge, progress, isLoading, error, reload } = useChallengeDetails(id);
+    const [busy, setBusy] = useState(false);
+    const [actionError, setActionError] = useState<string | null>(null);
+
+    if (isLoading) return <LoadingView message="Loading challenge..." />;
+    if (error) return <ErrorMessage message={error} onRetry={reload} />;
+    if (!challenge) return <ErrorMessage message="This challenge no longer exists." />;
+
+    const status = progress?.status ?? "not_started";
+
+    /** Creates the progress document on first start, then opens the resolve screen. */
+    async function handleStartOrContinue() {
+        if (!user || !challenge) return;
+        setBusy(true);
+        setActionError(null);
+        try {
+            if (status === "not_started") await startChallenge(user.uid, challenge.id);
+            router.push({ pathname: "/challenge/[id]/resolve", params: { id: challenge.id } });
+        } catch {
+            setActionError("Could not start the challenge. Please try again.");
+        } finally {
+            setBusy(false);
+        }
+    }
+
     return (
-        <View className="flex-1 items-center justify-center">
-            <Text>Details for {id} (coming next)</Text>
-        </View>
+        <ScrollView contentContainerStyle={{ padding: 16, gap: 16 }}>
+            <View className="flex-row items-start justify-between gap-2">
+                <ThemedText type="heading" className="flex-1">
+                    {challenge.title}
+                </ThemedText>
+                <StatusBadge status={status} />
+            </View>
+
+            <ThemedText type="caption" themeColor="textSecondary">
+                {challenge.category} · {challenge.difficulty} · {challenge.points} pts
+            </ThemedText>
+            <ThemedText>{challenge.description}</ThemedText>
+
+            <View className="gap-1 rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-900">
+                <ThemedText type="smallBold">To complete this challenge you must:</ThemedText>
+                <ThemedText type="small">• Be within {challenge.radiusMeters} m of the target location</ThemedText>
+                <ThemedText type="small">• Take or choose a photo as evidence</ThemedText>
+                <ThemedText type="small">• Answer the question correctly</ThemedText>
+                <ThemedText type="caption" themeColor="textSecondary" className="mt-2">
+                    Target: {challenge.latitude.toFixed(5)}, {challenge.longitude.toFixed(5)}
+                </ThemedText>
+            </View>
+
+            {actionError && (
+                <ThemedText type="error" className="text-center">
+                    {actionError}
+                </ThemedText>
+            )}
+
+            {status === "completed" ? (
+                <ThemedText type="smallBold" className="text-center" style={{ color: "#15803d" }}>
+                    You have completed this challenge.
+                </ThemedText>
+            ) : (
+                <Pressable
+                    className={`items-center rounded-lg py-3 ${busy ? "bg-blue-300" : "bg-blue-600"}`}
+                    onPress={handleStartOrContinue}
+                    disabled={busy}
+                >
+                    {busy ? (
+                        <ActivityIndicator color="white" />
+                    ) : (
+                        <Text className="text-base font-semibold text-white">
+                            {status === "in_progress" ? "Continue challenge" : "Start challenge"}
+                        </Text>
+                    )}
+                </Pressable>
+            )}
+        </ScrollView>
     );
 }

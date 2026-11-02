@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
-import { View, StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { ThemedText } from './themed-text';
+import { ThemedText } from './ThemedText';
 import { ThemedView } from './themed-view';
 
 import { Spacing } from '@/constants/theme';

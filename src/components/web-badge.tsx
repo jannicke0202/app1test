@@ -1,8 +1,8 @@
-import { version } from 'expo/package.json';
 import { Image } from 'expo-image';
-import { useColorScheme, StyleSheet } from 'react-native';
+import { version } from 'expo/package.json';
+import { StyleSheet, useColorScheme } from 'react-native';
 
-import { ThemedText } from './themed-text';
+import { ThemedText } from './ThemedText';
 import { ThemedView } from './themed-view';
 
 import { Spacing } from '@/constants/theme';

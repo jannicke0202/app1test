@@ -30,3 +30,13 @@ export interface Challenge {
 
 /** What the create form provides. The API adds id, createdBy and createdAt. */
 export type ChallengeInput = Omit<Challenge, "id" | "createdBy" | "createdAt">;
+
+/** Shape of users/{uid}/progress/{challengeId}. "Not started" = no document. */
+export interface ChallengeProgress {
+    status: Exclude<ChallengeStatus, "not_started">;
+    startedAt: Timestamp;
+    answer?: string;
+    photoUrls: string[];
+    completedAt?: Timestamp;
+    usedMockLocation?: boolean;
+}

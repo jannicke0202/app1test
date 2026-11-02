@@ -1,6 +1,7 @@
 import { Challenge, ChallengeStatus } from "@/constants/types";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, View } from "react-native";
 import StatusBadge from "./StatusBadge";
+import { ThemedText } from "./ThemedText";
 
 interface Props {
     challenge: Challenge;
@@ -10,17 +11,19 @@ interface Props {
 
 export default function ChallengeCard({ challenge, status, onPress }: Props) {
     return (
-        <Pressable onPress={onPress} className="gap-2 rounded-xl border border-gray-200 bg-white p-4">
+        <Pressable onPress={onPress} className="gap-2 rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-900">
             <View className="flex-row items-center justify-between">
-                <Text className="flex-1 pr-2 text-lg font-semibold text-black">{challenge.title}</Text>
+                <ThemedText type="cardTitle" className="flex-1 pr-2">
+                    {challenge.title}
+                </ThemedText>
                 <StatusBadge status={status} />
             </View>
-            <Text className="text-gray-600" numberOfLines={2}>
+            <ThemedText type="caption" themeColor="textSecondary" numberOfLines={2}>
                 {challenge.description}
-            </Text>
-            <Text className="text-xs text-gray-500">
+            </ThemedText>
+            <ThemedText type="caption" themeColor="textSecondary" className="text-xs">
                 {challenge.category} · {challenge.difficulty} · {challenge.points} pts
-            </Text>
+            </ThemedText>
         </Pressable>
     );
 }
