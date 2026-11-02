@@ -25,10 +25,7 @@ function RootNavigator() {
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Protected guard={!!user}>
         <Stack.Screen name="(tabs)" />
-        <Stack.Screen
-          name="challenge/[id]"
-          options={{ headerShown: true, title: "Challenge" }}
-        />
+        <Stack.Screen name="challenge" />
       </Stack.Protected>
       <Stack.Protected guard={!user}>
         <Stack.Screen name="auth" />
