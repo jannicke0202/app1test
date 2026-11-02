@@ -32,8 +32,8 @@ export default function AppTabs() {
       <NativeTabs.Trigger name="profile">
         <NativeTabs.Trigger.Label>Profile</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
-          sf={{ default: 'person', selected: 'person.fill' }}
-          md={{ default: 'person', selected: 'person_filled' as any }} />
+          sf={{ default: 'person.fill', selected: 'person.fill' }}
+          md={{ default: 'person', selected: 'person' }} />
       </NativeTabs.Trigger>
     </NativeTabs>
   );
