@@ -24,7 +24,8 @@ export default function AppTabs() {
       <NativeTabs.Trigger name="maps">
         <NativeTabs.Trigger.Label>Maps</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
-          src={require('@/assets/images/tabIcons/maps.png')}
+          sf={{ default: 'map', selected: 'map.fill' }}
+          md={{ default: 'map', selected: 'map' }}
           renderingMode="template"
         />
       </NativeTabs.Trigger>
