@@ -1,69 +1,35 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet, View } from 'react-native';
+import ChallengeCard from "@/components/ChallengeCard";
+import ErrorMessage from "@/components/ErrorMessage";
+import LoadingView from "@/components/LoadingView";
+import { useChallenges } from "@/hooks/useChallenges";
+import { useRouter } from "expo-router";
+import { FlatList, Text } from "react-native";
 
-import { ThemedText } from '@/components/themed-text';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-import { Text } from "react-native";
+export default function ChallengesScreen() {
+  const router = useRouter();
+  const { challenges, isLoading, isRefreshing, error, refresh } = useChallenges();
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+  if (isLoading) return <LoadingView message="Loading challenges..." />;
+  // Show the full-screen error only when there is nothing cached to display
+  if (error && challenges.length === 0) return <ErrorMessage message={error} onRetry={refresh} />;
+
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
+    <FlatList
+      data={challenges}
+      keyExtractor={(c) => c.id}
+      contentContainerStyle={{ padding: 16, gap: 12 }}
+      refreshing={isRefreshing}
+      onRefresh={refresh}
+      ListEmptyComponent={
+        <Text className="mt-10 text-center text-gray-500">No challenges yet.</Text>
+      }
+      renderItem={({ item }) => (
+        <ChallengeCard
+          challenge={item}
+          status="not_started"
+          onPress={() => router.push({ pathname: "../challenge/[id]", params: { id: item.id } })}
+        /> //added .. before challenge to go back one level in the path
+      )}
+    />
   );
 }
-
-export default function HomeScreen() {
-  return (
-    <View className="flex-1 items-center justify-center bg-blue-500">
-      <Text className="text-xl font-bold text-white">NativeWind works!</Text>
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
-});

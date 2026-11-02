@@ -7,3 +7,26 @@ export interface UserProfile {
     points: number;
     createdAt: Timestamp;
 }
+
+export type Difficulty = "easy" | "medium" | "hard";
+export type ChallengeStatus = "not_started" | "in_progress" | "completed";
+
+/** Shape of a challenges/{id} document, plus its id */
+export interface Challenge {
+    id: string;
+    title: string;
+    description: string;
+    question: string;
+    correctAnswer: string;
+    latitude: number;
+    longitude: number;
+    radiusMeters: number; // how close the user must be to complete it
+    category: string;
+    difficulty: Difficulty;
+    points: number;
+    createdBy: string; // uid of the creator, used later for edit/delete rights
+    createdAt: Timestamp;
+}
+
+/** What the create form provides. The API adds id, createdBy and createdAt. */
+export type ChallengeInput = Omit<Challenge, "id" | "createdBy" | "createdAt">;

@@ -45,6 +45,7 @@ export default function AuthScreen() {
             else await signIn(email.trim(), password);
             // On success, Stack.Protected in _layout switches to the tabs by itself
         } catch (e) {
+            console.error("Auth error: ", e); //show real firebase error code
             setError(getAuthErrorMessage(e));
         } finally {
             setSubmitting(false);
