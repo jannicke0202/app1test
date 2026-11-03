@@ -1,5 +1,7 @@
 import { getChallenges } from "@/api/challengeApi";
-import { Challenge } from "@/constants/types";
+import { getAllProgress } from "@/api/progressApi";
+import { Challenge, ChallengeProgress, ChallengeStatus } from "@/constants/types";
+import { useAuth } from "@/context/Authcontext";
 import { useFocusEffect } from "expo-router";
 import { FirebaseError } from "firebase/app";
 import { useCallback, useState } from "react";
@@ -14,7 +16,9 @@ function toMessage(e: unknown): string {
 }
 
 export function useChallenges() {
+    const { user } = useAuth();
     const [challenges, setChallenges] = useState<Challenge[]>([]);
+    const [progress, setProgress] = useState<Record<string, ChallengeProgress>>({});
     const [isLoading, setIsLoading] = useState(true);
     const [isRefreshing, setIsRefreshing] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -22,11 +26,16 @@ export function useChallenges() {
     const load = useCallback(async () => {
         try {
             setError(null);
-            setChallenges(await getChallenges());
+            const [c, p] = await Promise.all([
+                getChallenges(),
+                user ? getAllProgress(user.uid) : Promise.resolve({})
+            ]);
+            setChallenges(c);
+            setProgress(p);
         } catch (e) {
             setError(toMessage(e));
         }
-    }, []);
+    }, [user]);
     // Runs every time the screen comes into focus, so new challenges
     // appear after creating or seeding without a manual refresh.
     useFocusEffect(
@@ -42,5 +51,9 @@ export function useChallenges() {
         setIsRefreshing(false);
     }, [load]);
 
-    return { challenges, isLoading, isRefreshing, error, refresh };
+    /** No progress document means the user has not started the challenge. */
+    const getStatus = (challengeId: string): ChallengeStatus =>
+        progress[challengeId]?.status ?? "not_started";
+
+    return { challenges, isLoading, isRefreshing, error, refresh, getStatus };
 }
