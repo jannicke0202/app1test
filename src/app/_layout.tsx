@@ -5,6 +5,7 @@ import * as SplashScreen from "expo-splash-screen";
 import { AnimatedSplashOverlay } from "@/components/animated-icon";
 import LoadingView from "@/components/LoadingView";
 import { AuthProvider, useAuth } from "@/context/Authcontext";
+import { MockLocationProvider } from "@/context/mockLocationContext";
 import { useColorScheme } from "react-native";
 import "../global.css";
 
@@ -39,8 +40,10 @@ export default function RootLayout() {
   return (
     <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
       <AuthProvider>
-        <AnimatedSplashOverlay />
-        <RootNavigator />
+        <MockLocationProvider>
+          <AnimatedSplashOverlay />
+          <RootNavigator />
+        </MockLocationProvider>
       </AuthProvider>
     </ThemeProvider>
   );
