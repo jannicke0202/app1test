@@ -1,7 +1,7 @@
 import ErrorMessage from "@/components/ErrorMessage";
 import Leaderboard from "@/components/Leaderboard";
 import LoadingView from "@/components/LoadingView";
-import Screen from "@/components/Screen";
+import Screen from "@/components/ScreenContainer";
 import { ThemedText } from "@/components/ThemedText";
 import { useAuth } from "@/context/Authcontext";
 import { useProfile } from "@/hooks/useProfile";

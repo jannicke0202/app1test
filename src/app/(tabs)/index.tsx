@@ -2,7 +2,7 @@ import ChallengeCard from "@/components/ChallengeCard";
 import ErrorMessage from "@/components/ErrorMessage";
 import FilterPanel from "@/components/FilterPanel";
 import LoadingView from "@/components/LoadingView";
-import Screen from "@/components/Screen";
+import Screen from "@/components/ScreenContainer";
 import { ThemedText } from "@/components/ThemedText";
 import { useChallengeFilters } from "@/hooks/useChallengeFilters";
 import { useChallenges } from "@/hooks/useChallenges";
