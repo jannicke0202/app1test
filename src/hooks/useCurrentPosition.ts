@@ -3,11 +3,12 @@ import * as Location from "expo-location";
 import { useEffect, useState } from "react";
 
 /** Reads the device position once. Permission denial is reported, never thrown. */
-export function useCurrentPosition() {
+export function useCurrentPosition(enabled = true) {
     const [position, setPosition] = useState<LatLng | null>(null);
     const [denied, setDenied] = useState(false);
 
     useEffect(() => {
+        if (!enabled) return;
         let cancelled = false; // avoid setting state after the screen is gone
         (async () => {
             try {
@@ -25,7 +26,7 @@ export function useCurrentPosition() {
         return () => {
             cancelled = true;
         };
-    }, []);
+    }, [enabled]);
 
     return { position, denied };
 }

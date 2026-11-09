@@ -1,6 +1,7 @@
 import ErrorMessage from "@/components/ErrorMessage";
 import Leaderboard from "@/components/Leaderboard";
 import LoadingView from "@/components/LoadingView";
+import Screen from "@/components/Screen";
 import { ThemedText } from "@/components/ThemedText";
 import { useAuth } from "@/context/Authcontext";
 import { useProfile } from "@/hooks/useProfile";
@@ -29,43 +30,45 @@ export default function ProfileScreen() {
     const level = getLevelInfo(points);
 
     return (
-        <ScrollView contentContainerStyle={{ padding: 16, gap: 16 }}>
-            <View className="gap-1">
-                <ThemedText type="heading">{profile?.displayName ?? user?.displayName ?? "Player"}</ThemedText>
-                <ThemedText themeColor="textSecondary">{user?.email}</ThemedText>
-            </View>
-            <View className="flex-row gap-3">
-                <Stat label="Points" value={points} />
-                <Stat label="Level" value={level.level} />
-                <Stat label="Completed" value={completedCount} />
-            </View>
-
-            <View className="gap-2">
-                <ThemedText type="small" themeColor="textSecondary">
-                    {level.pointsIntoLevel} / {level.pointsForNext} points to level {level.level + 1}
-                </ThemedText>
-                <View className="h-3 overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700">
-                    <View className="h-3 rounded-full bg-blue-600" style={{ width: `${level.progress * 100}%` }} />
+        <Screen>
+            <ScrollView contentContainerStyle={{ padding: 16, gap: 16 }}>
+                <View className="gap-1">
+                    <ThemedText type="heading">{profile?.displayName ?? user?.displayName ?? "Player"}</ThemedText>
+                    <ThemedText themeColor="textSecondary">{user?.email}</ThemedText>
                 </View>
-            </View>
+                <View className="flex-row gap-3">
+                    <Stat label="Points" value={points} />
+                    <Stat label="Level" value={level.level} />
+                    <Stat label="Completed" value={completedCount} />
+                </View>
 
-            <ThemedText type="cardTitle">Leaderboard</ThemedText>
-            <Leaderboard entries={leaderboard} currentUid={user?.uid} />
+                <View className="gap-2">
+                    <ThemedText type="small" themeColor="textSecondary">
+                        {level.pointsIntoLevel} / {level.pointsForNext} points to level {level.level + 1}
+                    </ThemedText>
+                    <View className="h-3 overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700">
+                        <View className="h-3 rounded-full bg-blue-600" style={{ width: `${level.progress * 100}%` }} />
+                    </View>
+                </View>
+
+                <ThemedText type="cardTitle">Leaderboard</ThemedText>
+                <Leaderboard entries={leaderboard} currentUid={user?.uid} />
 
 
-            <Pressable className="items-center rounded-lg bg-gray-700 py-3" onPress={async () => {
-                const count = await seedChallenges(user!.uid);
-                alert(`Seeded ${count} challenges`);
-            }}>
+                <Pressable className="items-center rounded-lg bg-gray-700 py-3" onPress={async () => {
+                    const count = await seedChallenges(user!.uid);
+                    alert(`Seeded ${count} challenges`);
+                }}>
 
-                <Text className="font-semibold text-white">Seed challenges (dev)</Text>
-            </Pressable>
+                    <Text className="font-semibold text-white">Seed challenges (dev)</Text>
+                </Pressable>
 
 
-            <Pressable className="items-center rounded-lg bg-red-600 py-3" onPress={signOut}>
-                <Text className="font-semibold text-white">Log out</Text>
-            </Pressable>
+                <Pressable className="items-center rounded-lg bg-red-600 py-3" onPress={signOut}>
+                    <Text className="font-semibold text-white">Log out</Text>
+                </Pressable>
 
-        </ScrollView>
+            </ScrollView>
+        </Screen>
     );
 }
