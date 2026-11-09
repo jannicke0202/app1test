@@ -1,4 +1,4 @@
-import { loginUser, logoutUser, registerUser } from "@/api/authApi";
+import { loginUser, loginWithGoogle, logoutUser, registerUser } from "@/api/authApi";
 import { auth } from "@/lib/firebase";
 import { onAuthStateChanged, User } from "firebase/auth";
 import { createContext, ReactNode, useContext, useEffect, useState } from "react";
@@ -10,6 +10,7 @@ interface AuthContextValue {
     signIn: (email: string, password: string) => Promise<void>;
     signUp: (email: string, password: string, displayName: string) => Promise<void>;
     signOut: () => Promise<void>;
+    signInWithGoogle: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
@@ -35,6 +36,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         },
         signUp: async (email, password, displayName) => {
             await registerUser(email, password, displayName);
+        },
+        signInWithGoogle: async () => {
+            await loginWithGoogle();
         },
         signOut: logoutUser,
     };

@@ -1,4 +1,5 @@
 import { getAuthErrorMessage } from "@/api/authApi";
+import { ThemedText } from "@/components/ThemedText";
 import { useAuth } from "@/context/Authcontext";
 import { useState } from "react";
 import {
@@ -14,7 +15,7 @@ import {
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function AuthScreen() {
-    const { signIn, signUp } = useAuth();
+    const { signIn, signUp, signInWithGoogle } = useAuth();
     const [mode, setMode] = useState<"login" | "register">("login");
     const [displayName, setDisplayName] = useState("");
     const [email, setEmail] = useState("");
@@ -30,6 +31,18 @@ export default function AuthScreen() {
         if (!EMAIL_REGEX.test(email.trim())) return "Enter a valid email address.";
         if (password.length < 6) return "Password must be at least 6 characters.";
         return null;
+    }
+    async function handleGoogle() {
+        setError(null);
+        setSubmitting(true);
+        try {
+            await signInWithGoogle();
+            // Stack.Protected in _layout switches to the tabs by itself
+        } catch (e) {
+            setError(getAuthErrorMessage(e));
+        } finally {
+            setSubmitting(false);
+        }
     }
 
     async function handleSubmit() {
@@ -112,7 +125,15 @@ export default function AuthScreen() {
                         setMode(isRegister ? "login" : "register");
                         setError(null);
                     }}
-                >
+                >{Platform.OS === "web" && (
+                    <Pressable
+                        className="items-center rounded-lg border border-gray-300 bg-white py-3 dark:border-gray-600 dark:bg-gray-900"
+                        onPress={handleGoogle}
+                        disabled={submitting}
+                    >
+                        <ThemedText type="smallBold">Continue with Google</ThemedText>
+                    </Pressable>
+                )}
                     <Text className="text-center text-blue-600">
                         {isRegister ? "Already have an account? Log in" : "No account? Register"}
                     </Text>
