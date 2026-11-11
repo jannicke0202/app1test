@@ -1,0 +1,66 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // Data validation for challenges, enforced on the server as well as in the form
+    function validChallenge(d) {
+      return d.title is string && d.title.size() >= 3 && d.title.size() <= 100
+        && d.description is string && d.description.size() >= 10 && d.description.size() <= 1000
+        && d.question is string && d.question.size() >= 5 && d.question.size() <= 300
+        && d.correctAnswer is string && d.correctAnswer.size() > 0 && d.correctAnswer.size() <= 200
+        && d.category is string && d.category.size() > 0 && d.category.size() <= 50
+        && d.difficulty in ['easy', 'medium', 'hard']
+        && d.latitude is number && d.latitude >= -90 && d.latitude <= 90
+        && d.longitude is number && d.longitude >= -180 && d.longitude <= 180
+        && d.radiusMeters is number && d.radiusMeters >= 10 && d.radiusMeters <= 5000
+        && d.points is int && d.points >= 1 && d.points <= 100;
+    }
+
+    // Profiles: readable by signed-in users (the leaderboard needs this)
+    match /users/{uid} {
+      allow read: if signedIn();
+
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['displayName', 'points', 'createdAt'])
+        && request.resource.data.points is int
+        && request.resource.data.points >= 0 && request.resource.data.points <= 100;
+
+      // Only the points field may change, and by at most one challenge's worth
+      allow update: if isOwner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['points'])
+        && request.resource.data.points is int
+        && request.resource.data.points >= resource.data.points
+        && request.resource.data.points - resource.data.points <= 100;
+
+      // Each user's own progress: private, and a completed challenge cannot be reopened
+      match /progress/{challengeId} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid)
+          && request.resource.data.status in ['in_progress', 'completed'];
+        allow update: if isOwner(uid)
+          && resource.data.status != 'completed'
+          && request.resource.data.status in ['in_progress', 'completed'];
+      }
+    }
+
+    // Challenges are shared; only the creator may edit or delete their own
+    match /challenges/{challengeId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.createdBy == request.auth.uid
+        && validChallenge(request.resource.data);
+      allow update: if signedIn()
+        && resource.data.createdBy == request.auth.uid
+        && request.resource.data.createdBy == resource.data.createdBy
+        && validChallenge(request.resource.data);
+      allow delete: if signedIn() && resource.data.createdBy == request.auth.uid;
+    }
+  }
+}

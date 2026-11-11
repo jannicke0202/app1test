@@ -21,7 +21,6 @@ async function ensureUserProfile(user: User) {
     if ((await getDoc(ref)).exists()) return;
     await setDoc(ref, {
         displayName: user.displayName ?? user.email?.split("@")[0] ?? "Player",
-        email: user.email ?? "",
         points: 0,
         createdAt: serverTimestamp(),
     });
@@ -51,7 +50,6 @@ export async function registerUser(
     await updateProfile(credential.user, { displayName });
     await setDoc(doc(db, "users", credential.user.uid), {
         displayName,
-        email,
         points: 0,
         createdAt: serverTimestamp(), // server time avoids wrong device clocks
     });
@@ -60,6 +58,9 @@ export async function registerUser(
 
 export async function loginUser(email: string, password: string) {
     const credential = await signInWithEmailAndPassword(auth, email, password);
+    // self heal: create users/{uid} if it doesn't exist yet (e.g. if the user was created in Auth but the app crashed before creating the Firestore doc)
+    await ensureUserProfile(credential.user).catch((e) =>
+        console.warn("profile check failed: ", e));
     return credential.user;
 }
 
