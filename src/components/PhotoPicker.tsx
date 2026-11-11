@@ -1,14 +1,20 @@
 import { ThemedText } from "@/components/ThemedText";
+import { PickedPhoto } from "@/constants/types";
 import * as ImagePicker from "expo-image-picker";
 import { useState } from "react";
 import { Image, Platform, Pressable, Text, View } from "react-native";
 
 interface Props {
-    uri: string | null;
-    onChange: (uri: string | null) => void;
+    photo: PickedPhoto | null;
+    onChange: (photo: PickedPhoto | null) => void;
 }
 
-export default function PhotoPicker({ uri, onChange }: Props) {
+/** Converts the picker's result into our own small type. */
+function toPickedPhoto(asset: ImagePicker.ImagePickerAsset): PickedPhoto {
+    return { uri: asset.uri, mimeType: asset.mimeType };
+}
+
+export default function PhotoPicker({ photo, onChange }: Props) {
     const [message, setMessage] = useState<string | null>(null);
 
     async function takePhoto() {
@@ -19,8 +25,9 @@ export default function PhotoPicker({ uri, onChange }: Props) {
                 setMessage("Camera permission denied. Choose a photo from your library instead.");
                 return;
             }
+            // base64: true returns the image data directly, which uploads reliably on Android
             const result = await ImagePicker.launchCameraAsync({ quality: 0.7 });
-            if (!result.canceled) onChange(result.assets[0].uri);
+            if (!result.canceled) onChange(toPickedPhoto(result.assets[0]));
         } catch {
             setMessage("Could not open the camera. Try choosing a photo instead.");
         }
@@ -33,7 +40,7 @@ export default function PhotoPicker({ uri, onChange }: Props) {
                 mediaTypes: ["images"],
                 quality: 0.7, // compress to keep uploads small
             });
-            if (!result.canceled) onChange(result.assets[0].uri);
+            if (!result.canceled) onChange(toPickedPhoto(result.assets[0]));
         } catch {
             setMessage("Could not open your photo library.");
         }
@@ -43,17 +50,17 @@ export default function PhotoPicker({ uri, onChange }: Props) {
 
     return (
         <View className="gap-3">
-            {uri && (
-                <Image source={{ uri }} style={{ width: "100%", height: 200, borderRadius: 8 }} resizeMode="cover" />
+            {photo && (
+                <Image source={{ uri: photo.uri }} style={{ width: "100%", height: 200, borderRadius: 8 }} resizeMode="cover" />
             )}
             <View className="flex-row gap-2">
                 {Platform.OS !== "web" && (
                     <Pressable className={buttonClass} onPress={takePhoto}>
-                        <Text className="font-semibold text-blue-600">{uri ? "Retake" : "Take photo"}</Text>
+                        <Text className="font-semibold text-blue-600">{photo ? "Retake" : "Take photo"}</Text>
                     </Pressable>
                 )}
                 <Pressable className={buttonClass} onPress={pickPhoto}>
-                    <Text className="font-semibold text-blue-600">{uri ? "Choose another" : "Choose photo"}</Text>
+                    <Text className="font-semibold text-blue-600">{photo ? "Choose another" : "Choose photo"}</Text>
                 </Pressable>
             </View>
             {message && <ThemedText type="error">{message}</ThemedText>}

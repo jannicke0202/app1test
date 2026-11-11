@@ -40,3 +40,9 @@ export interface ChallengeProgress {
     completedAt?: Timestamp;
     usedMockLocation?: boolean;
 }
+
+/** A photo chosen or taken by the user, before it is uploaded. */
+export interface PickedPhoto {
+    uri: string;            // for preview and upload
+    mimeType?: string;
+}

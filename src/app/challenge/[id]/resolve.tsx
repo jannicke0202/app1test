@@ -74,7 +74,7 @@ export default function ResolveScreen() {
             </RequirementCard>
 
             <RequirementCard title="2. Add photo evidence" done={r.photoOk}>
-                <PhotoPicker uri={r.photoUri} onChange={r.setPhotoUri} />
+                <PhotoPicker photo={r.photo} onChange={r.setPhoto} />
             </RequirementCard>
 
             <RequirementCard title="3. Answer the question" done={r.answerOk}>
