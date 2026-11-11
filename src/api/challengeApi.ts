@@ -3,12 +3,14 @@ import { db } from "@/lib/firebase";
 import {
     addDoc,
     collection,
+    deleteDoc,
     doc,
     getDoc,
     getDocs,
     orderBy,
     query,
     serverTimestamp,
+    updateDoc,
 } from "firebase/firestore";
 
 const challengesRef = collection(db, "challenges");
@@ -34,4 +36,13 @@ export async function createChallenge(input: ChallengeInput, uid: string): Promi
         createdAt: serverTimestamp(),
     });
     return ref.id;
+}
+
+/** Updates the editable fields. createdBy and createdAt are left untouched. */
+export async function updateChallenge(id: string, input: ChallengeInput): Promise<void> {
+    await updateDoc(doc(db, "challenges", id), { ...input });
+}
+
+export async function deleteChallenge(id: string): Promise<void> {
+    await deleteDoc(doc(db, "challenges", id));
 }

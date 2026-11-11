@@ -1,4 +1,4 @@
-import { ChallengeInput, Difficulty } from "@/constants/types";
+import { Challenge, ChallengeInput, Difficulty } from "@/constants/types";
 
 /** Raw form values. Numbers stay strings until validated. */
 export interface ChallengeFormValues {
@@ -12,6 +12,22 @@ export interface ChallengeFormValues {
     longitude: string;
     radiusMeters: string;
     points: string;
+}
+
+/** Pre-fills the edit form from an existing challenge. */
+export function challengeToFormValues(c: Challenge): ChallengeFormValues {
+    return {
+        title: c.title,
+        description: c.description,
+        question: c.question,
+        correctAnswer: c.correctAnswer,
+        category: c.category,
+        difficulty: c.difficulty,
+        latitude: String(c.latitude),
+        longitude: String(c.longitude),
+        radiusMeters: String(c.radiusMeters),
+        points: String(c.points),
+    };
 }
 
 export type FormErrors = Partial<Record<keyof ChallengeFormValues, string>>;

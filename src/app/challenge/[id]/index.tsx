@@ -1,4 +1,6 @@
+import { deleteChallenge } from "@/api/challengeApi";
 import { startChallenge } from "@/api/progressApi";
+import ConfirmDialog from "@/components/ConfirmDialog";
 import ErrorMessage from "@/components/ErrorMessage";
 import LoadingView from "@/components/LoadingView";
 import StatusBadge from "@/components/StatusBadge";
@@ -9,6 +11,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import { ActivityIndicator, Image, Pressable, ScrollView, Text, View } from "react-native";
 
+
 export default function ChallengeDetails() {
     const { id } = useLocalSearchParams<{ id: string }>();
     const router = useRouter();
@@ -16,12 +19,16 @@ export default function ChallengeDetails() {
     const { challenge, progress, isLoading, error, reload } = useChallengeDetails(id);
     const [busy, setBusy] = useState(false);
     const [actionError, setActionError] = useState<string | null>(null);
+    const [confirmOpen, setConfirmOpen] = useState(false);
+    const [deleting, setDeleting] = useState(false);
 
     if (isLoading) return <LoadingView message="Loading challenge..." />;
     if (error) return <ErrorMessage message={error} onRetry={reload} />;
     if (!challenge) return <ErrorMessage message="This challenge no longer exists." />;
 
     const status = progress?.status ?? "not_started";
+    // Only the creator sees edit and delete (the Firestore rules enforce this on the server too)
+    const isOwner = user?.uid === challenge.createdBy;
 
     /** Creates the progress document on first start, then opens the resolve screen. */
     async function handleStartOrContinue() {
@@ -35,6 +42,22 @@ export default function ChallengeDetails() {
             setActionError("Could not start the challenge. Please try again.");
         } finally {
             setBusy(false);
+        }
+    }
+
+    async function handleDelete() {
+        if (!challenge) return;
+        setDeleting(true);
+        setActionError(null);
+        try {
+            await deleteChallenge(challenge.id);
+            setConfirmOpen(false);
+            router.back(); // the list reloads on focus and no longer shows it
+        } catch {
+            setConfirmOpen(false);
+            setActionError("Could not delete the challenge. Check your connection and try again.");
+        } finally {
+            setDeleting(false);
         }
     }
 
@@ -88,7 +111,7 @@ export default function ChallengeDetails() {
                             style={{ width: "100%", height: 220, borderRadius: 8 }}
                             resizeMode="cover"
                             accessibilityLabel="Your evidence photo"
-                            onError={(e) => console.warn("Evidence photo failed to load:", url, e.nativeEvent.error)}
+                        /* onError={(e) => console.warn("Evidence photo failed to load:", url, e.nativeEvent.error)}  */
                         />
                     ))}
 
@@ -113,6 +136,32 @@ export default function ChallengeDetails() {
                     )}
                 </Pressable>
             )}
+            {isOwner && (
+                <View className="flex-row gap-2">
+                    <Pressable
+                        className="flex-1 items-center rounded-lg border border-blue-600 py-3"
+                        onPress={() => router.push({ pathname: "/challenge/[id]/edit", params: { id: challenge.id } })}
+                    >
+                        <Text className="font-semibold text-blue-600">Edit</Text>
+                    </Pressable>
+                    <Pressable
+                        className="flex-1 items-center rounded-lg border border-red-600 py-3"
+                        onPress={() => setConfirmOpen(true)}
+                    >
+                        <Text className="font-semibold text-red-600">Delete</Text>
+                    </Pressable>
+                </View>
+            )}
+
+            <ConfirmDialog
+                visible={confirmOpen}
+                title="Delete challenge?"
+                message="This removes the challenge for everyone. It cannot be undone."
+                confirmLabel="Delete"
+                busy={deleting}
+                onConfirm={handleDelete}
+                onCancel={() => setConfirmOpen(false)}
+            />
         </ScrollView>
     );
 }
