@@ -60,5 +60,5 @@ async function uploadFromNative(uri: string, path: string, contentType: string):
     //Verify the response contains the expected fields
     if (Number(meta.size ?? 0) < 1024) throw new Error(`Upload empty or too small:`);
 
-    return 'https://firebasestorage.googleapis.com/v0/b/${bucket}/o/${encodeURIComponent(meta.name)}?alt=media&token=${meta.downloadTokens}';
+    return getDownloadURL(ref(storage, meta.name));
 }

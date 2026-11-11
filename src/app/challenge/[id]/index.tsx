@@ -7,7 +7,7 @@ import { useAuth } from "@/context/Authcontext";
 import { useChallengeDetails } from "@/hooks/useChallengeDetails";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
-import { ActivityIndicator, Pressable, ScrollView, Text, View } from "react-native";
+import { ActivityIndicator, Image, Pressable, ScrollView, Text, View } from "react-native";
 
 export default function ChallengeDetails() {
     const { id } = useLocalSearchParams<{ id: string }>();
@@ -69,9 +69,35 @@ export default function ChallengeDetails() {
             )}
 
             {status === "completed" ? (
-                <ThemedText type="smallBold" className="text-center" style={{ color: "#15803d" }}>
-                    You have completed this challenge.
-                </ThemedText>
+                <View className="gap-3 rounded-xl border border-green-600 bg-white p-4 dark:bg-gray-900">
+                    <ThemedText type="smallBold" style={{ color: "#15803d" }}>
+                        You have completed this challenge.
+                    </ThemedText>
+
+                    {progress?.answer ? (
+                        <ThemedText type="small" themeColor="textSecondary">
+                            Your answer: {progress.answer}
+                        </ThemedText>
+                    ) : null}
+
+                    {/* The evidence photo that was uploaded to Firebase Storage */}
+                    {progress?.photoUrls?.map((url) => (
+                        <Image
+                            key={url}
+                            source={{ uri: url }}
+                            style={{ width: "100%", height: 220, borderRadius: 8 }}
+                            resizeMode="cover"
+                            accessibilityLabel="Your evidence photo"
+                            onError={(e) => console.warn("Evidence photo failed to load:", url, e.nativeEvent.error)}
+                        />
+                    ))}
+
+                    {progress?.usedMockLocation && (
+                        <ThemedText type="caption" themeColor="textSecondary">
+                            Location verified using mock location.
+                        </ThemedText>
+                    )}
+                </View>
             ) : (
                 <Pressable
                     className={`items-center rounded-lg py-3 ${busy ? "bg-blue-300" : "bg-blue-600"}`}
