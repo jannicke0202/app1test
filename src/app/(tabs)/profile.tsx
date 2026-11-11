@@ -6,7 +6,6 @@ import { ThemedText } from "@/components/ThemedText";
 import { useAuth } from "@/context/Authcontext";
 import { useProfile } from "@/hooks/useProfile";
 import { getLevelInfo } from "@/lib/scoring";
-import { seedChallenges } from "@/lib/seedChallenges";
 import { Pressable, ScrollView, Text, View } from "react-native";
 
 /** One number with a label, used in the stats row. */
@@ -54,7 +53,7 @@ export default function ProfileScreen() {
                 <ThemedText type="cardTitle">Leaderboard</ThemedText>
                 <Leaderboard entries={leaderboard} currentUid={user?.uid} />
 
-
+                {/* Seed challenges (dev) 
                 <Pressable className="items-center rounded-lg bg-gray-700 py-3" onPress={async () => {
                     const count = await seedChallenges(user!.uid);
                     alert(`Seeded ${count} challenges`);
@@ -62,7 +61,7 @@ export default function ProfileScreen() {
 
                     <Text className="font-semibold text-white">Seed challenges (dev)</Text>
                 </Pressable>
-
+                */}
 
                 <Pressable className="items-center rounded-lg bg-red-600 py-3" onPress={signOut}>
                     <Text className="font-semibold text-white">Log out</Text>
