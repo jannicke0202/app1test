@@ -1,56 +1,67 @@
-# Welcome to your Expo app 👋
+# ChallengeResolver
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Cross-platform app (React Native + Expo with Firebase backend) where users discover and complete location-based street challenges. Built for TDS200 Kryssplattform, autumn 2026. Candidate number: 80.
 
-## Get started
+## Run the project
 
-1. Install dependencies
+1. `npm install`
+2. The `.env` file with the Firebase configuration is included in this delivery. It must stay in the project root.
+3. `npx expo start --clear`, then press `w` (web), `a` (Android emulator) or `i` (iOS simulator).
 
-   ```bash
-   npm install
-   ```
+Tested on: web (Chrome), Android emulator (Expo Go, SDK 57).
 
-2. Start the app
+## Test account
 
-   ```bash
-   npx expo start
-   ```
+| Email | Password |
+|---|---|
+| examiner@test.com | [password123] |
 
-In the output, you'll find options to open the app in a
+A second account (demo@test.com / [password]) has completed a few challenges, so the leaderboard and filters have data. Sample challenges are already in Firebase.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## How to test the main flow
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+1. Log in, open a challenge from the Challenges tab, and press Start challenge, then Continue.
+2. **Location:** turn on *Mock location* and choose *Inside radius* (verified), *Just outside radius* or *Far away* (rejected), then press *Verify my location*. With mock off, real GPS or browser location is used.
+3. **Photo:** take a photo (native only) or choose one from the library. It is uploaded to Firebase Storage. A photo for testing purposes with free licensing is provided in root/test-assets. 
+4. **Answer** the question (case and accents are ignored). The challenge can only be completed when all three requirements are met.
+5. The challenge shows as Completed with your photo, and points are added to your profile and the leaderboard.
 
-## Get a fresh project
+## Implemented functionality
 
-When you're ready, run:
+**Primary requirements:** challenges overview with per-user status (not started, in progress, completed); challenge details; resolve flow (GPS verification, photo evidence in Firebase Storage, answer); location verification with mock location mode; email/password authentication with independent per-user progress.
 
-```bash
-npm run reset-project
-```
+**Extensions:**
+- Filtering and sorting (status, difficulty, category; newest, points, difficulty, nearest) in a side panel
+- Error handling: loading states, readable error messages, permission denied for location and camera, network errors
+- Challenge editing and deletion (creator only)
+- Points, levels and leaderboard
+- Security: Firestore and Storage rules (`firestore.rules`, `storage.rules`), data validation in forms and rules, client-side authorization
+- Interactive map showing challenges with status colors and completion radius
+- Google Sign-In (**web only**, see limitations)
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Project structure
 
-### Other setup steps
+- `src/app`: screens and routing (expo-router)
+- `src/components`: reusable UI components
+- `src/hooks`: state and logic (`useChallenges`, `useResolveChallenge`, `useLocationVerification`, ...)
+- `src/api`: the only code that talks to Firebase (`authApi`, `challengeApi`, `progressApi`, `storageApi`, `userApi`)
+- `src/lib`: pure helpers (distance calculation, validation, filters, scoring)
+- `src/context`: authentication and mock location state
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Firebase data model
 
-## Learn more
+- `users/{uid}`: displayName, points, createdAt
+- `users/{uid}/progress/{challengeId}`: status, answer, photoUrls, completedAt, usedMockLocation
+- `challenges/{id}`: title, description, question, correctAnswer, latitude, longitude, radiusMeters, category, difficulty, points, createdBy, createdAt
+- Storage: `evidence/{uid}/{challengeId}/{timestamp}.jpg`
 
-To learn more about developing your project with Expo, look at the following resources:
+## Known limitations
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- Google Sign-In works on web only, because the native flow needs a development build and is not supported in Expo Go.
+- The map uses Leaflet with OpenStreetMap tiles (native in a WebView) because Google Maps tiles did not render in Expo Go.
+- Location and answer checks run on the client. A production version would verify them server-side (Cloud Functions).
+- Deleting a challenge does not remove other users' progress or photos.
 
-## Join the community
+## Third-party libraries and references
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Firebase JS SDK, expo-router, expo-location, expo-image-picker, expo-file-system, NativeWind, react-native-webview, Leaflet and react-leaflet, OpenStreetMap tiles. Template and lecture code from TDS200 is used as the project base. Generative AI usage is documented in the portfolio.
