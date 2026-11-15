@@ -1,3 +1,10 @@
+// GPS part based on: TDS200 H26 lecture code, sessions 11-12 (expo-location permission + current position).
+// Mock location and radius check written by me (Primary requirement 4).
+// Sources:
+//   - Expo Location (Accuracy.Balanced, permissions): https://docs.expo.dev/versions/v57.0.0/sdk/location/
+//   - React, useCallback: https://react.dev/reference/react/useCallback
+//   - Distance: haversine formula, see lib/geo.ts (https://www.movable-type.co.uk/scripts/latlong.html)
+
 import { MOCK_LOCATION_OPTIONS } from "@/constants/mockLocations";
 import { Challenge } from "@/constants/types";
 import { useMockLocation } from "@/context/mockLocationContext";

@@ -1,3 +1,5 @@
+// Own component. NativeWind styling (TDS200 lecture session 10).
+
 import { ChallengeStatus } from "@/constants/types";
 import { Text, View } from "react-native";
 

@@ -1,3 +1,9 @@
+/*
+ * NativeWind/Tailwind imports from TDS200 H26 lecture code, session 10 (font variables from the Expo template).
+ *   - NativeWind v5 installation: https://www.nativewind.dev/v5/getting-started/installation
+ *   - Tailwind CSS: https://tailwindcss.com/docs
+ */
+
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/preflight.css" layer(base);
 @import "tailwindcss/utilities.css";

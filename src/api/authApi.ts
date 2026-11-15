@@ -1,3 +1,12 @@
+// Based on: TDS200 H26 lecture code, sessions 8-9 (api/authApi.ts): register/login/logout wrappers and GoogleAuthProvider.
+// Changed by me: Google uses signInWithPopup (web) instead of the lecture's expo-auth-session flow.
+// Sources:
+//   - Firebase, Password authentication: https://firebase.google.com/docs/auth/web/password-auth
+//   - Firebase, Google sign-in (signInWithPopup): https://firebase.google.com/docs/auth/web/google-signin
+//   - Firebase, Manage users (updateProfile): https://firebase.google.com/docs/auth/web/manage-users
+//   - Firebase, AuthErrorCodes (used in getAuthErrorMessage): https://firebase.google.com/docs/reference/js/auth#autherrorcodes
+//   - Firestore, Add data / serverTimestamp: https://firebase.google.com/docs/firestore/manage-data/add-data
+
 import { auth, db } from "@/lib/firebase";
 import { FirebaseError } from "firebase/app";
 import {

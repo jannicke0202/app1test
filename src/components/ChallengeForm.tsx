@@ -1,3 +1,9 @@
+// Form structure based on: TDS200 H26 lecture code, session 4 (forms) and session 5 (components/PostForm.tsx).
+// Sources:
+//   - Expo Location ("Use my current location"): https://docs.expo.dev/versions/v57.0.0/sdk/location/
+//   - React Native, ScrollView (keyboardShouldPersistTaps): https://reactnative.dev/docs/scrollview
+//   - React Native, TextInput keyboardType: https://reactnative.dev/docs/textinput#keyboardtype
+
 import FormField from "@/components/FormField";
 import { ThemedText } from "@/components/ThemedText";
 import { ChallengeInput, Difficulty } from "@/constants/types";
@@ -93,8 +99,8 @@ export default function ChallengeForm({ initialValues = EMPTY_FORM, submitLabel,
                                 key={d}
                                 onPress={() => setValues((prev) => ({ ...prev, difficulty: d }))}
                                 className={`flex-1 items-center rounded-lg border py-2 ${selected
-                                        ? "border-blue-600 bg-blue-600"
-                                        : "border-gray-300 bg-white dark:border-gray-600 dark:bg-gray-900"
+                                    ? "border-blue-600 bg-blue-600"
+                                    : "border-gray-300 bg-white dark:border-gray-600 dark:bg-gray-900"
                                     }`}
                             >
                                 {selected ? (

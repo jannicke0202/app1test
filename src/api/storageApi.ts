@@ -1,9 +1,26 @@
+// Web branch based on: TDS200 H26 lecture code, sessions 7-12 (api/imageApi.ts):
+//   fetch(uri) -> blob -> uploadBytes -> getDownloadURL, with the user id in the storage path.
+// Native branch written by me after the SDK upload failed on React Native.
+// Sources:
+//   - Firebase, Upload files on Web: https://firebase.google.com/docs/storage/web/upload-files
+//   - Firebase, Download files (getDownloadURL): https://firebase.google.com/docs/storage/web/download-files
+//   - Firebase, FirebaseStorage.maxUploadRetryTime: https://firebase.google.com/docs/reference/js/storage.firebasestorage
+//   - firebase-js-sdk issue #8648 ("Creating blobs from 'ArrayBuffer'... not supported" on RN):
+//     https://github.com/firebase/firebase-js-sdk/issues/8648
+//   - Stack Overflow answer, upload to Firebase Storage via REST with "Authorization: Firebase <token>":
+//     https://stackoverflow.com/a/37692252
+//   - Cloud Storage for Firebase REST reference: https://firebase.google.com/docs/reference/rest/storage/rest
+//   - Expo FileSystem, "Uploading files using expo/fetch" (File as fetch body): https://docs.expo.dev/versions/v57.0.0/sdk/filesystem/
+//   - Expo, expo/fetch API: https://docs.expo.dev/versions/v57.0.0/sdk/expo/
+//   - Firebase, User.getIdToken(): https://firebase.google.com/docs/reference/js/auth.user#usergetidtoken
+
 import { PickedPhoto } from "@/constants/types";
 import { auth, storage } from "@/lib/firebase";
 import { getDownloadURL, ref, uploadBytes } from "firebase/storage";
 import { Platform } from "react-native";
 
 // Give up after 15 s instead of Firebase's default 10 minutes, so the UI can show an error
+// Source: https://firebase.google.com/docs/reference/js/storage.firebasestorage (maxUploadRetryTime)
 storage.maxUploadRetryTime = 15000;
 
 /**
@@ -22,6 +39,7 @@ export async function uploadEvidencePhoto(
     const path = `evidence/${uid}/${challengeId}/${Date.now()}.jpg`;
 
 
+    // Web upload based on TDS200 lecture api/imageApi.ts (sessions 7-12)
     if (Platform.OS === "web") {
         const blob = await (await fetch(photo.uri)).blob();
         const storageRef = ref(storage, path);
@@ -41,6 +59,8 @@ async function uploadFromNative(uri: string, path: string, contentType: string):
     const token = await user.getIdToken();
     const bucket = (storage.app.options.storageBucket as string).replace(/^gs:\/\//, "");
 
+    // Source (REST endpoint + "Firebase <token>" header): https://stackoverflow.com/a/37692252
+    // Source (File as fetch body): https://docs.expo.dev/versions/v57.0.0/sdk/filesystem/ "Uploading files using expo/fetch"
     const response = await expoFetch(`https://firebasestorage.googleapis.com/v0/b/${bucket}/o?name=${encodeURIComponent(path)}`,
         {
             method: "POST",

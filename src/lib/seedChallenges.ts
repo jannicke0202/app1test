@@ -1,3 +1,7 @@
+// Sample challenge texts and coordinates generated with Claude (AI), see comment below and the portfolio.
+// Sources:
+//   - Firestore, Add data: https://firebase.google.com/docs/firestore/manage-data/add-data
+
 import { createChallenge, getChallenges } from "@/api/challengeApi";
 import { ChallengeInput } from "@/constants/types";
 

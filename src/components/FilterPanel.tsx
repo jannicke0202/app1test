@@ -1,3 +1,8 @@
+// Modal pattern based on: TDS200 H26 lecture code, session 4 (components/CommentModal.tsx / PostForm.tsx).
+// Sources:
+//   - React Native, Modal (transparent, onRequestClose, statusBarTranslucent): https://reactnative.dev/docs/modal
+//   - Expo, react-native-safe-area-context (useSafeAreaInsets): https://docs.expo.dev/versions/v57.0.0/sdk/safe-area-context/
+
 import ChipRow from "@/components/ChipRow";
 import { ThemedText } from "@/components/ThemedText";
 import { Filters, SortKey } from "@/lib/challengeFilters";

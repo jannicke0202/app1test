@@ -1,3 +1,6 @@
+// Edit screen. Firestore update pattern from TDS200 H26 lecture code, session 5 (firestore-crud).
+//   - Expo Router, useLocalSearchParams: https://docs.expo.dev/router/reference/url-parameters/
+
 import { updateChallenge } from "@/api/challengeApi";
 import ChallengeForm from "@/components/ChallengeForm";
 import ErrorMessage from "@/components/ErrorMessage";

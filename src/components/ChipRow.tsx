@@ -1,3 +1,8 @@
+// Own reusable component.
+// Sources:
+//   - TypeScript, Generics (<T extends string>): https://www.typescriptlang.org/docs/handbook/2/generics.html
+//   - NativeWind className styling, see TDS200 lecture session 10: https://www.nativewind.dev/
+
 import { ThemedText } from "@/components/ThemedText";
 import { Pressable, Text, View } from "react-native";
 

@@ -1,3 +1,6 @@
+// Profile screen based on: TDS200 H26 lecture code, sessions 7-12 (app/(tabs)/profilePage.tsx).
+// Levels/leaderboard: own logic in lib/scoring.ts and components/Leaderboard.tsx.
+
 import ErrorMessage from "@/components/ErrorMessage";
 import Leaderboard from "@/components/Leaderboard";
 import LoadingView from "@/components/LoadingView";

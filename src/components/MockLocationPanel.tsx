@@ -1,3 +1,7 @@
+// Own component: dropdown of predefined mock locations (Primary requirement 4).
+// Sources:
+//   - React Native, Switch: https://reactnative.dev/docs/switch
+
 import { ThemedText } from "@/components/ThemedText";
 import { MOCK_LOCATION_OPTIONS } from "@/constants/mockLocations";
 import { useMockLocation } from "@/context/mockLocationContext";

@@ -1,3 +1,5 @@
+// Own component (Enhanced Error Handling extension).
+
 import { Pressable, View } from "react-native";
 import { ThemedText } from "./ThemedText";
 

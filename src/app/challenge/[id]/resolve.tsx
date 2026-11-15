@@ -1,3 +1,7 @@
+// Resolve screen. Dynamic route pattern from TDS200 H26 lecture code, sessions 2-12.
+// Logic lives in hooks/useResolveChallenge.ts (see sources there).
+//   - Expo Router, useLocalSearchParams: https://docs.expo.dev/router/reference/url-parameters/
+
 import ErrorMessage from "@/components/ErrorMessage";
 import FormField from "@/components/FormField";
 import LoadingView from "@/components/LoadingView";

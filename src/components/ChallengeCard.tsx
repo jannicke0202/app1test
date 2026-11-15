@@ -1,3 +1,6 @@
+// Own component. Pressable list item pattern from TDS200 H26 lecture code, session 2 (components & navigation).
+//   - React Native, Pressable: https://reactnative.dev/docs/pressable
+
 import { Challenge, ChallengeStatus } from "@/constants/types";
 import { Pressable, View } from "react-native";
 import StatusBadge from "./StatusBadge";

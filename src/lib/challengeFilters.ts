@@ -1,3 +1,8 @@
+// Own filter/sort logic. Distance sort uses distanceMeters from lib/geo.ts (haversine, see geo.ts).
+// Sources:
+//   - MDN, Array.prototype.sort(): https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort
+//   - Firestore Timestamp.toMillis(): https://firebase.google.com/docs/reference/js/firestore_.timestamp
+
 import { Challenge, ChallengeStatus, Difficulty } from "@/constants/types";
 import { distanceMeters, LatLng } from "@/lib/geo";
 

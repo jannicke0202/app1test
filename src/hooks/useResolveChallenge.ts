@@ -1,3 +1,11 @@
+// Own hook combining the three completion requirements (Primary requirement 3).
+// Sources:
+//   - Firebase Storage error codes (storage/unauthorized, storage/retry-limit-exceeded):
+//     https://firebase.google.com/docs/storage/web/handle-errors
+//   - Firestore error codes (permission-denied, unavailable):
+//     https://firebase.google.com/docs/reference/js/firestore_.firestoreerrorcode
+//   - React Native, __DEV__ global: https://reactnative.dev/docs/javascript-environment
+
 import { completeChallenge } from "@/api/progressApi";
 import { uploadEvidencePhoto } from "@/api/storageApi";
 import { PickedPhoto } from "@/constants/types";

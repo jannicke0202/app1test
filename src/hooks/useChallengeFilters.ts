@@ -1,3 +1,8 @@
+// Own hook. Uses lib/challengeFilters.ts.
+// Sources:
+//   - TypeScript, Generics / keyof (setFilter<K extends keyof Filters>):
+//     https://www.typescriptlang.org/docs/handbook/2/keyof-types.html
+
 import { Challenge, ChallengeStatus } from "@/constants/types";
 import {
     applyFilters, DEFAULT_FILTERS, Filters, getCategories, sortChallenges, SortKey,

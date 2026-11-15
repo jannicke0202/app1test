@@ -1,3 +1,6 @@
+// Own layout wrapper.
+//   - Expo, react-native-safe-area-context: https://docs.expo.dev/versions/v57.0.0/sdk/safe-area-context/
+
 import { ReactNode } from "react";
 import { Platform, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

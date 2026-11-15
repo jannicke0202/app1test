@@ -1,9 +1,12 @@
+// Own data types for the Firestore documents (see README, Firebase data model).
+// Sources:
+//   - Firestore Timestamp type: https://firebase.google.com/docs/reference/js/firestore_.timestamp
+
 import { Timestamp } from "firebase/firestore";
 
 /** Shape of the users/{uid} document in Firestore */
 export interface UserProfile {
     displayName: string;
-    email: string;
     points: number;
     createdAt: Timestamp;
 }

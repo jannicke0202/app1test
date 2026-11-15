@@ -1,3 +1,9 @@
+// Based on: TDS200 H26 lecture code, sessions 6-7 (components/ImageSelector.tsx): expo-image-picker library flow.
+// Sources:
+//   - Expo ImagePicker (requestCameraPermissionsAsync, launchCameraAsync, launchImageLibraryAsync,
+//     mediaTypes, quality): https://docs.expo.dev/versions/v57.0.0/sdk/imagepicker/
+//   - React Native, Image (resizeMode): https://reactnative.dev/docs/image
+
 import { ThemedText } from "@/components/ThemedText";
 import { PickedPhoto } from "@/constants/types";
 import * as ImagePicker from "expo-image-picker";
@@ -20,12 +26,12 @@ export default function PhotoPicker({ photo, onChange }: Props) {
     async function takePhoto() {
         setMessage(null);
         try {
+            // Source: https://docs.expo.dev/versions/v57.0.0/sdk/imagepicker/
             const permission = await ImagePicker.requestCameraPermissionsAsync();
             if (!permission.granted) {
                 setMessage("Camera permission denied. Choose a photo from your library instead.");
                 return;
             }
-            // base64: true returns the image data directly, which uploads reliably on Android
             const result = await ImagePicker.launchCameraAsync({ quality: 0.7 });
             if (!result.canceled) onChange(toPickedPhoto(result.assets[0]));
         } catch {

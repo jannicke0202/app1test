@@ -1,3 +1,4 @@
+// NativeWind Metro setup from TDS200 H26 lecture code, session 10.
 // Learn more https://docs.expo.io/guides/customizing-metro
 const { getDefaultConfig } = require('expo/metro-config');
 const { withNativewind } = require("nativewind/metro");

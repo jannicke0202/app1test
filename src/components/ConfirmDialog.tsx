@@ -1,3 +1,8 @@
+// Modal pattern based on: TDS200 H26 lecture code, session 4 (components/CommentModal.tsx).
+// Sources:
+//   - React Native, Modal: https://reactnative.dev/docs/modal
+//   - React Native, ActivityIndicator: https://reactnative.dev/docs/activityindicator
+
 import { ThemedText } from "@/components/ThemedText";
 import { ActivityIndicator, Modal, Pressable, Text, View } from "react-native";
 

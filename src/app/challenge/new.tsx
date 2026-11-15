@@ -1,3 +1,6 @@
+// Create screen. Firestore create pattern from TDS200 H26 lecture code, session 5 (firestore-crud).
+//   - Expo Router, Navigation: https://docs.expo.dev/router/basics/navigation/
+
 import { createChallenge } from "@/api/challengeApi";
 import ChallengeForm from "@/components/ChallengeForm";
 import { useAuth } from "@/context/Authcontext";

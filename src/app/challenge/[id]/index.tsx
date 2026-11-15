@@ -1,3 +1,8 @@
+// Details screen based on: TDS200 H26 lecture code, sessions 2-12 (app/postDetails/[id].tsx, useLocalSearchParams).
+// Sources:
+//   - Expo Router, Dynamic routes / useLocalSearchParams: https://docs.expo.dev/router/reference/url-parameters/
+//   - React Native, Image: https://reactnative.dev/docs/image
+
 import { deleteChallenge } from "@/api/challengeApi";
 import { startChallenge } from "@/api/progressApi";
 import ConfirmDialog from "@/components/ConfirmDialog";

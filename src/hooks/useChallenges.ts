@@ -1,3 +1,9 @@
+// Based on: TDS200 H26 lecture code, sessions 3-12: useFocusEffect + useCallback reload and pull-to-refresh state.
+// Sources:
+//   - Expo Router, useFocusEffect: https://docs.expo.dev/router/reference/hooks/
+//   - Firebase, FirebaseError / error codes: https://firebase.google.com/docs/reference/js/app.firebaseerror
+//   - MDN, Promise.all(): https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all
+
 import { getChallenges } from "@/api/challengeApi";
 import { getAllProgress } from "@/api/progressApi";
 import { Challenge, ChallengeProgress, ChallengeStatus } from "@/constants/types";

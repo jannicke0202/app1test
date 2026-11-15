@@ -1,3 +1,6 @@
+// Own component (Progress and Scoring extension). NativeWind styling from TDS200 lecture session 10.
+//   - NativeWind dark: variant: https://www.nativewind.dev/
+
 import { LeaderboardEntry } from "@/api/userApi";
 import { ThemedText } from "@/components/ThemedText";
 import { View } from "react-native";

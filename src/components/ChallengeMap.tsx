@@ -1,3 +1,19 @@
+// Native (Android/iOS) map: Leaflet running inside a WebView.
+// Platform split (.tsx / .web.tsx with shared props) based on: TDS200 H26 lecture code, session 12 (AllPostsMapView).
+// Sources:
+//   - Leaflet Quick Start (L.map, L.tileLayer, setView): https://leafletjs.com/examples/quick-start/
+//   - Leaflet API reference (circleMarker, circle, fitBounds, removeLayer): https://leafletjs.com/reference.html
+//   - Leaflet CDN links (unpkg): https://leafletjs.com/download.html
+//   - react-native-webview Guide, "Communicating between JS and Native" (injectJavaScript,
+//     window.ReactNativeWebView.postMessage, onMessage):
+//     https://github.com/react-native-webview/react-native-webview/blob/master/docs/Guide.md#communicating-between-js-and-native
+//   - Expo, react-native-webview: https://docs.expo.dev/versions/v57.0.0/sdk/webview/
+//   - Stack Overflow, escaping "<" in JSON placed inside a <script> tag:
+//     https://stackoverflow.com/questions/39193510/how-to-insert-arbitrary-json-in-htmls-script-tag
+//   - OpenStreetMap tiles: attribution https://www.openstreetmap.org/copyright,
+//     tile usage policy https://operations.osmfoundation.org/policies/tiles/
+//   - React, useMemo / useRef: https://react.dev/reference/react/useMemo, https://react.dev/reference/react/useRef
+
 import { STATUS_COLORS } from "@/constants/statusColours";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { View } from "react-native";
@@ -15,8 +31,11 @@ function buildHtml(items: MapItem[]): string {
         color: STATUS_COLORS[status],
     }));
     // Escape "<" so challenge data can never close the script tag
+    // Source: https://stackoverflow.com/questions/39193510/how-to-insert-arbitrary-json-in-htmls-script-tag
     const json = JSON.stringify(data).replace(/</g, "\\u003c");
 
+    // Leaflet page structure from https://leafletjs.com/examples/quick-start/ ;
+    // OSM tiles + attribution per https://www.openstreetmap.org/copyright
     return `<!DOCTYPE html><html><head>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
@@ -65,6 +84,8 @@ export default function ChallengeMap({ items, selectedId, onSelect, userPosition
     const html = useMemo(() => buildHtml(items), [signature]);
 
     // Push the selected challenge into the page once it has loaded
+    // Source (injectJavaScript / postMessage / onMessage):
+    // https://github.com/react-native-webview/react-native-webview/blob/master/docs/Guide.md#communicating-between-js-and-native
     useEffect(() => {
         if (!ready) return;
         webViewRef.current?.injectJavaScript(`window.selectChallenge(${JSON.stringify(selectedId)});true;`);

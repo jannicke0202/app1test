@@ -1,3 +1,11 @@
+// Based on: TDS200 H26 lecture code, sessions 5-12 (api/postApi.ts): Firestore CRUD with addDoc, getDocs,
+//   getDoc, updateDoc, deleteDoc, query + orderBy and serverTimestamp.
+// Sources:
+//   - Firestore, Add data: https://firebase.google.com/docs/firestore/manage-data/add-data
+//   - Firestore, Get data: https://firebase.google.com/docs/firestore/query-data/get-data
+//   - Firestore, Order and limit data: https://firebase.google.com/docs/firestore/query-data/order-limit-data
+//   - Firestore, Delete data: https://firebase.google.com/docs/firestore/manage-data/delete-data
+
 import { Challenge, ChallengeInput } from "@/constants/types";
 import { db } from "@/lib/firebase";
 import {

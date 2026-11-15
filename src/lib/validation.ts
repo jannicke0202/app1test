@@ -1,3 +1,8 @@
+// Own validation logic. Limits mirror validChallenge() in firestore.rules.
+// Sources:
+//   - MDN, Number.isInteger(): https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isInteger
+//   - TypeScript, Utility types (Partial, Record): https://www.typescriptlang.org/docs/handbook/utility-types.html
+
 import { Challenge, ChallengeInput, Difficulty } from "@/constants/types";
 
 /** Raw form values. Numbers stay strings until validated. */

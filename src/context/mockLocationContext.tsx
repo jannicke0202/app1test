@@ -1,3 +1,9 @@
+// Same context pattern as Authcontext.tsx (TDS200 lecture AuthContext, sessions 8-12).
+// Sources:
+//   - React, createContext: https://react.dev/reference/react/createContext
+//   - Kent C. Dodds, "How to use React Context effectively":
+//     https://kentcdodds.com/blog/how-to-use-react-context-effectively
+
 import { MockLocationId } from "@/constants/mockLocations";
 import { createContext, ReactNode, useContext, useState } from "react";
 

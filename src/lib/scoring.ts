@@ -1,3 +1,5 @@
+// Own scoring logic (Progress and Scoring extension). No external code used.
+
 /** Points needed per level. Level 1 starts at 0 points. */
 export const POINTS_PER_LEVEL = 50;
 

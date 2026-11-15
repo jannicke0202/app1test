@@ -1,3 +1,6 @@
+// Stack layout, pattern from TDS200 H26 lecture code, session 2 (components & navigation).
+//   - Expo Router, Stack: https://docs.expo.dev/router/advanced/stack/
+
 import { Stack } from "expo-router";
 
 // All challenge screens share one stack with a visible header and back button

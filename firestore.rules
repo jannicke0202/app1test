@@ -1,3 +1,12 @@
+// Based on: TDS200 H26 lecture code, sessions 8 and 11 (firestore.rules): request.auth checks.
+// Extended by me: validation, owner checks, points/progress protection.
+// Sources:
+//   - Firestore rules, Control access to specific fields (hasOnly, diff().affectedKeys(), is <type>):
+//     https://firebase.google.com/docs/firestore/security/rules-fields
+//   - Firestore rules, Writing conditions: https://firebase.google.com/docs/firestore/security/rules-conditions
+//   - Firestore rules, Structuring rules (nested match for subcollections):
+//     https://firebase.google.com/docs/firestore/security/rules-structure
+
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {

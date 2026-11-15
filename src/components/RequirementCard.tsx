@@ -1,3 +1,5 @@
+// Own component. NativeWind styling (TDS200 lecture session 10).
+
 import { ThemedText } from "@/components/ThemedText";
 import { ReactNode } from "react";
 import { Text, View } from "react-native";

@@ -1,3 +1,7 @@
+// Map tab based on: TDS200 H26 lecture code, session 12 (maps). Map engine: see components/ChallengeMap.tsx.
+// Sources:
+//   - Expo Router, Navigation (router.push): https://docs.expo.dev/router/basics/navigation/
+
 import ChallengeCard from "@/components/ChallengeCard";
 import ChallengeMap from "@/components/ChallengeMap";
 import ErrorMessage from "@/components/ErrorMessage";

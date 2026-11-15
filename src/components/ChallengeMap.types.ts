@@ -1,3 +1,5 @@
+// Shared props for both map files, pattern from TDS200 H26 lecture code, session 12 (utils/mapUtils.ts).
+
 import { Challenge, ChallengeStatus } from "@/constants/types";
 import { LatLng } from "@/lib/geo";
 

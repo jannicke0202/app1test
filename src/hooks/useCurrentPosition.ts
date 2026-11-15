@@ -1,3 +1,9 @@
+// Based on: TDS200 H26 lecture code, sessions 11-12: Location.requestForegroundPermissionsAsync + getCurrentPositionAsync.
+// Sources:
+//   - Expo Location: https://docs.expo.dev/versions/v57.0.0/sdk/location/
+//   - React, "Synchronizing with Effects - Fetching data" (cancelled/ignore flag in cleanup):
+//     https://react.dev/learn/synchronizing-with-effects#fetching-data
+
 import { LatLng } from "@/lib/geo";
 import * as Location from "expo-location";
 import { useEffect, useState } from "react";
@@ -9,6 +15,7 @@ export function useCurrentPosition(enabled = true) {
 
     useEffect(() => {
         if (!enabled) return;
+        // Source: https://react.dev/learn/synchronizing-with-effects#fetching-data
         let cancelled = false; // avoid setting state after the screen is gone
         (async () => {
             try {

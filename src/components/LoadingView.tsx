@@ -1,3 +1,6 @@
+// Own component (loading state).
+//   - React Native, ActivityIndicator: https://reactnative.dev/docs/activityindicator
+
 import { ActivityIndicator, View } from "react-native";
 import { ThemedText } from "./ThemedText";
 

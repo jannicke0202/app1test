@@ -1,3 +1,6 @@
+// Reusable input. Form pattern from TDS200 H26 lecture code, session 4.
+//   - React Native, TextInput: https://reactnative.dev/docs/textinput
+
 import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/use-theme";
 import { TextInput, TextInputProps, View } from "react-native";

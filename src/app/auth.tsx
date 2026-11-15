@@ -1,3 +1,9 @@
+// Based on: TDS200 H26 lecture code, sessions 8-9 (app/auth.tsx) and KeyboardAvoidingView from sessions 3-12.
+// Sources:
+//   - React Native, KeyboardAvoidingView: https://reactnative.dev/docs/keyboardavoidingview
+//   - Stack Overflow, "How can I validate an email address in JavaScript?" (EMAIL_REGEX):
+//     https://stackoverflow.com/questions/46155/how-can-i-validate-an-email-address-in-javascript
+
 import { getAuthErrorMessage } from "@/api/authApi";
 import { ThemedText } from "@/components/ThemedText";
 import { useAuth } from "@/context/Authcontext";
@@ -12,6 +18,7 @@ import {
     View
 } from "react-native";
 
+// Source: https://stackoverflow.com/questions/46155/how-can-i-validate-an-email-address-in-javascript
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function AuthScreen() {

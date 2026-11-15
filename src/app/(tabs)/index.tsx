@@ -1,3 +1,8 @@
+// List screen based on: TDS200 H26 lecture code, sessions 3-12 (FlatList with refreshing/onRefresh, router.push).
+// Sources:
+//   - React Native, FlatList (ListEmptyComponent, refreshing, onRefresh): https://reactnative.dev/docs/flatlist
+//   - Expo Router, Navigation (router.push with pathname + params): https://docs.expo.dev/router/basics/navigation/
+
 import ChallengeCard from "@/components/ChallengeCard";
 import ErrorMessage from "@/components/ErrorMessage";
 import FilterPanel from "@/components/FilterPanel";

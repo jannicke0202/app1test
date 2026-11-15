@@ -1,3 +1,16 @@
+// Web map with react-leaflet.
+// Platform split based on: TDS200 H26 lecture code, session 12 (AllPostsMapView.tsx / .native.tsx).
+// Sources:
+//   - Expo Router, Platform-specific extensions: https://docs.expo.dev/router/advanced/platform-specific-modules/
+//   - React Leaflet, Setup: https://react-leaflet.js.org/docs/start-setup/
+//   - React Leaflet, Components (MapContainer, TileLayer, CircleMarker, Circle, Tooltip):
+//     https://react-leaflet.js.org/docs/api-components/
+//   - Leaflet issue #4968 / react-leaflet issue #453 (default marker images break in bundlers,
+//     reason for using CircleMarker): https://github.com/Leaflet/Leaflet/issues/4968,
+//     https://github.com/PaulLeCam/react-leaflet/issues/453
+//   - MDN, dynamic import(): https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import
+//   - OpenStreetMap attribution: https://www.openstreetmap.org/copyright
+
 import { STATUS_COLORS } from "@/constants/statusColours";
 import { useEffect, useState } from "react";
 import { View } from "react-native";
@@ -37,6 +50,7 @@ export default function ChallengeMap({ items, selectedId, onSelect, userPosition
                 />
 
                 {/* CircleMarker avoids Leaflet's default pin images, which break in bundlers */}
+                {/* Source: https://github.com/PaulLeCam/react-leaflet/issues/453 */}
                 {items.map(({ challenge, status }) => (
                     <CircleMarker
                         key={challenge.id}

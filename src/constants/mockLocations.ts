@@ -1,3 +1,6 @@
+// Own mock-location options (Primary requirement 4: predefined test locations inside/outside the radius).
+// Positions are computed with offsetNorth() in lib/geo.ts (destination-point formula from
+// https://www.movable-type.co.uk/scripts/latlong.html).
 import { LatLng, offsetNorth } from "@/lib/geo";
 
 export type MockLocationId = "inside" | "just_outside" | "far_away";

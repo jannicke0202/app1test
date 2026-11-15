@@ -8,7 +8,7 @@ Cross-platform app (React Native + Expo with Firebase backend) where users disco
 2. The `.env` file with the Firebase configuration is included in this delivery. It must stay in the project root.
 3. `npx expo start --clear`, then press `w` (web), `a` (Android emulator) or `i` (iOS simulator).
 
-Tested on: web (Chrome), Android emulator (Expo Go, SDK 57).
+Tested on: web (Chrome) and Android emulator (Expo Go, SDK 57).
 
 ## Test account
 
@@ -16,13 +16,13 @@ Tested on: web (Chrome), Android emulator (Expo Go, SDK 57).
 |---|---|
 | examiner@test.com | [password123] |
 
-A second account (demo@test.com / [password]) has completed a few challenges, so the leaderboard and filters have data. Sample challenges are already in Firebase.
+A second account (demo@test.com / [passord123]) has completed a few challenges, so the leaderboard and filters have data. Sample challenges are already in Firebase.
 
 ## How to test the main flow
 
 1. Log in, open a challenge from the Challenges tab, and press Start challenge, then Continue.
 2. **Location:** turn on *Mock location* and choose *Inside radius* (verified), *Just outside radius* or *Far away* (rejected), then press *Verify my location*. With mock off, real GPS or browser location is used.
-3. **Photo:** take a photo (native only) or choose one from the library. It is uploaded to Firebase Storage. A photo for testing purposes with free licensing is provided in root/test-assets. 
+3. **Photo:** take a photo (native only) or choose one from the library. It is uploaded to Firebase Storage.
 4. **Answer** the question (case and accents are ignored). The challenge can only be completed when all three requirements are met.
 5. The challenge shows as Completed with your photo, and points are added to your profile and the leaderboard.
 
@@ -65,3 +65,8 @@ A second account (demo@test.com / [password]) has completed a few challenges, so
 ## Third-party libraries and references
 
 Firebase JS SDK, expo-router, expo-location, expo-image-picker, expo-file-system, NativeWind, react-native-webview, Leaflet and react-leaflet, OpenStreetMap tiles. Template and lecture code from TDS200 is used as the project base. Generative AI usage is documented in the portfolio.
+
+## Credits
+
+- Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
+- Full list of code sources and references: see `REFERENCES.md`. Each source file also has a "Sources" comment at the top.
